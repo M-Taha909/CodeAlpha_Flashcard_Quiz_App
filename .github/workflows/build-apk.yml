@@ -18,29 +18,35 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Accept Android Licenses
+        run: |
+          yes | sdkmanager --licenses || true
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      - name: Prepare Web Assets & Setup Capacitor
+      - name: Prepare Assets & Setup Capacitor
         run: |
           mkdir -p www
           cp -r index.html style.css script.js manifest.json icon*.png screenshot*.png www/ 2>/dev/null || true
-          npm init -y
+          echo '{"name":"offline-app","version":"1.0.0"}' > package.json
           npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "Flashcard Quiz App" "com.codealpha.flashcardapp" --web-dir "www"
+          npx cap init "App" "com.codealpha.app" --web-dir "www"
           npx cap add android
-          npx cap sync android
 
       - name: Build Android Debug APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: FlashcardApp-Offline-APK
+          name: App-Offline-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
