@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Flashcard Quiz App</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="mobile-app-frame">
+        <header class="app-header">
+            <div class="header-top">
+                <h1>Flashcard Study App</h1>
+                <button id="add-card-btn" class="btn btn-sm btn-light">Add Card</button>
+            </div>
+
+            <div class="progress-section">
+                <div class="progress-labels">
+                    <span id="deck-status">Reviewing deck</span>
+                    <span id="progress-percent">0%</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-bar-fill" style="width: 0%;"></div>
+                </div>
+            </div>
+        </header>
+
+        <main class="app-content">
+            <div class="filter-bar">
+                <select id="category-filter" class="filter-select">
+                    <option value="all">All Categories</option>
+                    <option value="Frontend Development">Frontend Development</option>
+                    <option value="Backend & APIs">Backend & APIs</option>
+                    <option value="Mobile Development">Mobile Development</option>
+                    <option value="Data Structures & Algorithms">Data Structures & Algorithms</option>
+                    <option value="Software Engineering & Git">Software Engineering & Git</option>
+                </select>
+                <button id="reset-deck-btn" class="btn btn-sm btn-outline">Reset</button>
+            </div>
+
+            <div class="card-status-bar">
+                <span id="card-counter">Card 1 of 50</span>
+                <span id="card-category-tag" class="category-tag">Category</span>
+            </div>
+
+            <div class="card-container">
+                <div class="flashcard" id="flashcard">
+                    <div class="flashcard-inner" id="card-inner">
+                        <div class="card-face card-front">
+                            <span class="face-label">Question</span>
+                            <p class="card-body-text" id="question-text">Loading...</p>
+                            <span class="hint-label">Tap card or button below to reveal</span>
+                        </div>
+                        <div class="card-face card-back">
+                            <span class="face-label">Answer</span>
+                            <p class="card-body-text" id="answer-text">Loading...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-action-area">
+                <button id="flip-btn" class="btn btn-primary btn-block">Show Answer</button>
+            </div>
+
+            <div class="card-navigation">
+                <button id="prev-btn" class="btn btn-secondary">Previous</button>
+                <div class="card-crud-buttons">
+                    <button id="edit-card-btn" class="btn btn-outline">Edit</button>
+                    <button id="delete-card-btn" class="btn btn-danger">Delete</button>
+                </div>
+                <button id="next-btn" class="btn btn-secondary">Next</button>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-backdrop" id="modal-backdrop">
+        <div class="modal-box">
+            <h2 id="modal-heading">Add Flashcard</h2>
+            <form id="card-edit-form">
+                <div class="form-field">
+                    <label for="form-category">Category</label>
+                    <select id="form-category">
+                        <option value="Frontend Development">Frontend Development</option>
+                        <option value="Backend & APIs">Backend & APIs</option>
+                        <option value="Mobile Development">Mobile Development</option>
+                        <option value="Data Structures & Algorithms">Data Structures & Algorithms</option>
+                        <option value="Software Engineering & Git">Software Engineering & Git</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label for="form-question">Question</label>
+                    <textarea id="form-question" rows="3" required placeholder="Enter the prompt or question..."></textarea>
+                </div>
+                <div class="form-field">
+                    <label for="form-answer">Answer</label>
+                    <textarea id="form-answer" rows="3" required placeholder="Enter the solution or explanation..."></textarea>
+                </div>
+                <div class="modal-button-row">
+                    <button type="button" id="modal-close-btn" class="btn btn-outline">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Flashcard</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
